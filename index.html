@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Apparel - Girls' Designs & Signature Scents</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for social media buttons and logo -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom font and basic styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Light background for apparel */
+        }
+        /* Style for buttons and interaction */
+        .buy-btn {
+            transition: all 0.3s ease;
+        }
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(194, 23, 75, 0.4); /* Deeper shadow on hover */
+        }
+        .social-btn:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s;
+        }
+        /* Modal backdrop styling */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Top News Banner / Cash on Delivery (COD) -->
+    <div class="bg-rose-700 text-white text-center py-2 text-sm font-medium tracking-wider shadow-inner">
+        🚀 **Cash on Delivery Available Nationwide!** | Free Shipping on orders over **Rs. 5,000**.
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Brand Name / Logo -->
+            <a href="#top" class="text-3xl font-extrabold tracking-wider text-rose-700 uppercase flex items-center">
+                <span data-lucide="sparkles" class="w-6 h-6 mr-2 stroke-2"></span> Maria Apparel
+            </a>
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex space-x-8 text-lg">
+                <a href="#products" class="text-gray-600 hover:text-rose-700 transition duration-200 font-medium border-b-2 border-transparent hover:border-rose-700 pb-1">Shop</a>
+                <a href="#" class="text-gray-600 hover:text-rose-700 transition duration-200 font-medium border-b-2 border-transparent hover:border-rose-700 pb-1" onclick="openSocialLink('instagram')">Instagram</a>
+                <a href="#" class="text-gray-600 hover:text-rose-700 transition duration-200 font-medium border-b-2 border-transparent hover:border-rose-700 pb-1" onclick="openSocialLink('whatsapp')">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="relative bg-gray-900 h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Placeholder Image/Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-r from-gray-700 to-gray-900 opacity-90"></div>
+        <div class="absolute inset-0" style="background-image: url('https://placehold.co/1920x800/27272a/f7f7f7?text=Premium+Designs'); background-size: cover; background-position: center; mix-blend-mode: soft-light; opacity: 0.8;"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-white mb-4 tracking-tighter">
+                Designs & Signature Scents
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-300 max-w-2xl mx-auto mb-8">
+                Explore exclusive girls' apparel and our collection of timeless perfumes.
+            </p>
+            <a href="#products" class="inline-block px-10 py-3 bg-rose-700 text-white font-semibold rounded-full shadow-2xl hover:bg-rose-800 transition duration-300 transform hover:scale-105">
+                Shop The Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section: Separated into Apparel and Perfume -->
+    <section id="products" class="container mx-auto px-4 py-16">
+        <h2 class="text-4xl font-extrabold text-center mb-12 text-gray-900 border-b-4 border-rose-100 pb-2 max-w-xl mx-auto">Our Latest Collections</h2>
+
+        <!-- Apparel Section -->
+        <h3 class="text-3xl font-bold text-gray-800 mb-6 mt-10 flex items-center">
+            <span data-lucide="shirt" class="w-7 h-7 mr-3 text-rose-700"></span> Girls' Apparel & Accessories
+        </h3>
+        <div id="apparel-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 border-b pb-12">
+            <!-- Apparel products will be injected here by JavaScript -->
+        </div>
+        
+        <!-- Perfume Section -->
+        <h3 class="text-3xl font-bold text-gray-800 mb-6 mt-12 flex items-center">
+            <span data-lucide="droplet" class="w-7 h-7 mr-3 text-rose-700"></span> Signature Scents & Perfumes
+        </h3>
+        <div id="perfume-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+            <!-- Perfume products will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Social Media CTA Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-4">Connect with Maria Apparel</h3>
+            <p class="mb-8 text-gray-300">For custom orders, quick support, or style inquiries, reach out directly!</p>
+
+            <!-- RESPONSIVENESS IMPROVEMENT: Stack buttons on mobile (flex-col) and make them a row on medium+ screens (md:flex-row) -->
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
+                <!-- WhatsApp Button -->
+                <button
+                    class="social-btn flex items-center justify-center px-8 py-4 bg-green-500 rounded-full shadow-lg hover:bg-green-600 transition duration-300 font-bold text-lg"
+                    onclick="openSocialLink('whatsapp')">
+                    <span class="mr-3" data-lucide="message-square"></span>
+                    WhatsApp Us
+                </button>
+                <!-- Instagram Button -->
+                <button
+                    class="social-btn flex items-center justify-center px-8 py-4 bg-rose-600 rounded-full shadow-lg hover:bg-rose-700 transition duration-300 font-bold text-lg"
+                    onclick="openSocialLink('instagram')">
+                    <span class="mr-3" data-lucide="instagram"></span>
+                    Follow on Instagram
+                </button>
+            </div>
+
+            <p class="mt-10 text-sm text-gray-400">© 2024 Maria Apparel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal (Big Popup) -->
+    <div id="product-modal" class="fixed inset-0 z-[99] hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl lg:max-w-4xl max-h-[90vh] overflow-y-auto transform transition-all duration-300 scale-95" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+            <!-- Close Button -->
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-900 transition z-10 bg-white p-2 rounded-full shadow-md" aria-label="Close modal">
+                <span data-lucide="x" class="w-6 h-6"></span>
+            </button>
+
+            <!-- Responsiveness for modal content: stacks image over text on mobile (default grid behavior) and uses two columns on medium screens (md:grid-cols-2) -->
+            <div class="grid md:grid-cols-2">
+                <!-- Left Column: Image -->
+                <div class="relative h-96 md:h-auto overflow-hidden rounded-t-xl md:rounded-l-xl md:rounded-tr-none">
+                    <img id="modal-image" class="w-full h-full object-cover" src="" alt="Product Image">
+                </div>
+
+                <!-- Right Column: Details & CTA -->
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="border-b pb-4">
+                        <h3 id="modal-name" class="text-3xl font-extrabold text-gray-900 mb-2"></h3>
+                        <div id="modal-price-container">
+                            <!-- Prices injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="space-y-2">
+                        <h4 class="text-xl font-semibold text-gray-800">Product Description</h4>
+                        <p id="modal-description" class="text-gray-600 leading-relaxed"></p>
+                    </div>
+
+                    <!-- CTA Section -->
+                    <div class="pt-4">
+                        <p class="text-sm font-medium text-gray-700 mb-3">
+                            Ready to order? Click below to send an inquiry directly via WhatsApp!
+                        </p>
+                        <button
+                            id="modal-whatsapp-btn"
+                            class="w-full flex items-center justify-center px-6 py-4 bg-green-500 text-white rounded-lg shadow-xl hover:bg-green-600 transition duration-300 font-bold text-lg transform hover:scale-[1.01]">
+                            <span class="mr-3" data-lucide="message-square"></span>
+                            Proceed to Order on WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        const WHATSAPP_NUMBER = '923001234567'; // Example Pakistani number
+        const INSTAGRAM_HANDLE = 'maria_apparel_store'; // Replace with your actual handle
+
+        // Updated product list focusing on Girls' Designs and Perfumes, now with a 'type' property for separation
+        const products = [
+            {
+                id: 1,
+                name: "Summer Breeze Dress (Girls)",
+                price: 4200.00, // Discounted Price (Rs.)
+                originalPrice: 5999.00, // Original Price (Rs.)
+                description: "A breathable, light cotton dress with delicate floral embroidery, perfect for ages 6-12. Features a soft lining and easy-to-wear back zipper. Ideal for casual outings or parties.",
+                image: "https://placehold.co/400x500/f8a5a5/ffffff?text=Girls+Summer+Dress",
+                type: "apparel"
+            },
+            {
+                id: 2,
+                name: "'Elegance' Eau de Parfum",
+                price: 7500.00,
+                originalPrice: null, // No discount
+                description: "Our signature sophisticated floral scent with top notes of jasmine, a heart of rose, and a warm base of vanilla and amber. Long-lasting fragrance in a 50ml bottle.",
+                image: "https://placehold.co/400x500/a5a5f8/ffffff?text=Signature+Perfume",
+                type: "perfume"
+            },
+            {
+                id: 3,
+                name: "Sparkle Party Frock (Girls)",
+                price: 9999.00, // Discounted Price (Rs.)
+                originalPrice: 12999.00, // Original Price (Rs.)
+                description: "A stunning party frock made with layered tulle and hand-stitched sequins. Designed to make her shine at any event. Available for ages 4-10.",
+                image: "https://placehold.co/400x500/f8c7a5/ffffff?text=Party+Frock",
+                type: "apparel"
+            },
+            {
+                id: 4,
+                name: "'Midnight Bloom' Premium Scent",
+                price: 6250.00,
+                originalPrice: null,
+                description: "A deep, rich perfume blending woody notes with sweet vanilla and dark musk. An intoxicating and luxurious scent, perfect for evening wear. Available in a 100ml bottle.",
+                image: "https://placehold.co/400x500/c5a5f8/ffffff?text=Midnight+Perfume",
+                type: "perfume"
+            },
+            {
+                id: 5,
+                name: "Denim Skirt & Top Set (Girls)",
+                price: 5100.00,
+                originalPrice: null,
+                description: "A trendy two-piece set featuring a soft, stretchable denim skirt with an adjustable waist and a comfortable knit cotton top. Ages 8-14. Great for casual, stylish looks.",
+                image: "https://placehold.co/400x500/a5f8c7/ffffff?text=Denim+Set",
+                type: "apparel"
+            },
+            {
+                id: 6,
+                name: "Mini Backpack Collection",
+                price: 2900.00, // Discounted Price (Rs.)
+                originalPrice: 3900.00, // Original Price (Rs.)
+                description: "A stylish mini leather backpack, perfect as an accessory for young girls. Functional and cute. Available in Pink, Cream, and Black.",
+                image: "https://placehold.co/400x500/f8f8a5/ffffff?text=Mini+Backpack",
+                type: "apparel"
+            }
+        ];
+
+        // We no longer need 'productList', instead we target the specific lists.
+        const apparelList = document.getElementById('apparel-list');
+        const perfumeList = document.getElementById('perfume-list');
+
+        const modal = document.getElementById('product-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalWhatsappBtn = document.getElementById('modal-whatsapp-btn');
+        const modalPriceContainer = document.getElementById('modal-price-container');
+
+        /**
+         * Formats a number into the specified currency (Rs.) format.
+         * @param {number} amount - The numeric amount.
+         * @returns {string} The formatted currency string.
+         */
+        const formatCurrency = (amount) => {
+            // Using 'en-IN' locale for comma separation typical in South Asia
+            return amount.toLocaleString('en-IN', {
+                style: 'currency',
+                currency: 'PKR',
+                minimumFractionDigits: 2
+            }).replace('PKR', 'Rs.');
+        };
+
+        // --- Core Functions ---
+
+        /**
+         * Renders the product cards into the correct containers (apparel or perfume).
+         */
+        function renderProducts() {
+            apparelList.innerHTML = ''; // Clear existing content
+            perfumeList.innerHTML = ''; 
+            
+            products.forEach(product => {
+                const isDiscounted = product.originalPrice && product.originalPrice > product.price;
+
+                const priceDisplay = isDiscounted ?
+                    `<p class="text-sm text-gray-500 line-through">
+                        ${formatCurrency(product.originalPrice)}
+                    </p>
+                    <p class="text-xl md:text-2xl font-bold text-rose-700">
+                        ${formatCurrency(product.price)} <span class="text-xs text-red-500 font-bold ml-1">SALE</span>
+                    </p>` :
+                    `<p class="text-xl md:text-2xl font-bold text-rose-700 mb-4">
+                        ${formatCurrency(product.price)}
+                    </p>`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-500 overflow-hidden cursor-pointer group';
+                card.setAttribute('data-product-id', product.id);
+                card.innerHTML = `
+                    <!-- Product Image -->
+                    <div class="aspect-h-1 aspect-w-1 w-full overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]">
+                    </div>
+                    <!-- Product Details -->
+                    <div class="p-4 sm:p-6 text-center">
+                        <h3 class="text-lg md:text-xl font-semibold text-gray-900 mb-2">${product.name}</h3>
+                        <div class="mb-4 h-12 flex flex-col justify-center items-center">
+                            ${priceDisplay}
+                        </div>
+                        <button
+                            data-product-id="${product.id}"
+                            class="buy-btn w-full px-4 py-3 bg-gray-800 text-white rounded-lg font-medium tracking-wide transition duration-300 hover:bg-rose-700 shadow-md">
+                            View Details
+                        </button>
+                    </div>
+                `;
+                
+                // Append the card to the correct container based on 'type'
+                if (product.type === 'apparel') {
+                    apparelList.appendChild(card);
+                } else if (product.type === 'perfume') {
+                    perfumeList.appendChild(card);
+                }
+            });
+            // Re-render lucide icons after adding new HTML elements
+            lucide.createIcons();
+        }
+
+        /**
+         * Opens the modal with the selected product details.
+         * @param {number} productId - The ID of the product to display.
+         */
+        function openBuyModal(productId) {
+            const product = products.find(p => p.id === productId);
+
+            if (!product) return;
+
+            // Determine modal price display
+            const isDiscounted = product.originalPrice && product.originalPrice > product.price;
+            let modalPriceHTML;
+
+            if (isDiscounted) {
+                modalPriceHTML = `
+                    <p class="text-xl text-gray-500 line-through mb-1">Original: ${formatCurrency(product.originalPrice)}</p>
+                    <p class="text-4xl font-bold text-rose-700">Sale Price: ${formatCurrency(product.price)}</p>
+                `;
+            } else {
+                modalPriceHTML = `
+                    <p class="text-4xl font-bold text-rose-700">Price: ${formatCurrency(product.price)}</p>
+                `;
+            }
+
+            // Update modal content
+            document.getElementById('modal-image').src = product.image;
+            document.getElementById('modal-image').alt = product.name;
+            document.getElementById('modal-name').textContent = product.name;
+            modalPriceContainer.innerHTML = modalPriceHTML;
+            document.getElementById('modal-description').textContent = product.description;
+
+            // Set up the WhatsApp button with a personalized message (DYNAMIC MESSAGE CONFIRMED)
+            const whatsappMessage = `Hello Maria Apparel, I'm interested in purchasing the *${product.name}* (Price: ${formatCurrency(product.price)}). Please assist me with the order!`;
+            const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+
+            modalWhatsappBtn.onclick = () => {
+                window.open(whatsappLink, '_blank');
+                closeModal();
+            };
+
+            // Show modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        /**
+         * Closes the modal and resets the scroll behavior.
+         */
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        /**
+         * Redirects to the specified social media link.
+         */
+        function openSocialLink(platform) {
+            let url;
+            if (platform === 'whatsapp') {
+                url = `https://wa.me/${WHATSAPP_NUMBER}`;
+            } else if (platform === 'instagram') {
+                url = `https://instagram.com/${INSTAGRAM_HANDLE}`;
+            } else {
+                return;
+            }
+            window.open(url, '_blank');
+        }
+
+        // Expose the function globally for use in HTML attributes like the footer buttons
+        window.openSocialLink = openSocialLink;
+
+        // --- Event Listeners and Initialization ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render the lucide icons (used for the logo and social media buttons)
+            lucide.createIcons();
+
+            // 1. Render all product cards into their new, separated containers
+            renderProducts();
+
+            // 2. Attach click listener to the product sections for efficiency (Event Delegation)
+            const productSections = [apparelList, perfumeList];
+            productSections.forEach(section => {
+                section.addEventListener('click', (event) => {
+                    const card = event.target.closest('[data-product-id]'); // Allows clicking the card or the button
+
+                    if (card) {
+                        const productId = parseInt(card.getAttribute('data-product-id'));
+                        openBuyModal(productId);
+                    }
+                });
+            });
+
+
+            // 3. Close modal listeners
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (event) => {
+                // Close if clicking the backdrop, not the modal content itself
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Keyboard escape to close modal
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && modal.classList.contains('flex')) {
+                    closeModal();
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
